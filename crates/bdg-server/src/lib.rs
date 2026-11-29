@@ -309,7 +309,7 @@ pub fn build(ctx: Arc<Ctx>, settings: Settings) -> (Router, Arc<App>) {
         json(StatusCode::OK, serde_json::json!({ "backups": items, "unreadable": unreadable }))
     });
 
-    // 管理操作は Connect の単純呼び出し: `POST /bdg.admin.v1.Admin/<Method>`(本文はJSON)。
+    // 管理操作は Connect の単純呼び出し: `POST /bdg.admin.Admin/<Method>`(本文はJSON)。
     let dispatch: Handler = Arc::new(move |req, params| {
         let h = match params.get("method") {
             Some("ListJobs") => Arc::clone(&jobs),
@@ -324,7 +324,7 @@ pub fn build(ctx: Arc<Ctx>, settings: Settings) -> (Router, Arc<App>) {
     });
     let mut router = Router::new()
         .route(Method::GET, "/healthz", health)
-        .route(Method::POST, "/bdg.admin.v1.Admin/:method", api(dispatch));
+        .route(Method::POST, "/bdg.admin.Admin/:method", api(dispatch));
 
     if let Some(secret) = &settings.webhook_secret {
         let a = Arc::clone(&app);
