@@ -193,9 +193,9 @@ async fn read_optional_json<T: for<'de> Deserialize<'de> + Default>(req: Request
     if bytes.iter().all(|b| b.is_ascii_whitespace()) {
         return Ok(T::default());
     }
-    // RS-JSON: サイズ・深さ・重複キーの上限つきで読む(REST全廃方針)。
+    // RJSON: サイズ・深さ・重複キーの上限つきで読む(REST全廃方針)。
     let text = std::str::from_utf8(&bytes).map_err(|_| err(StatusCode::BAD_REQUEST, "invalid JSON body"))?;
-    rust_json::from_str_secure(text, &rust_json::Limits { max_bytes: API_BODY_LIMIT, ..Default::default() })
+    rjson::from_str_secure(text, &rjson::Limits { max_bytes: API_BODY_LIMIT, ..Default::default() })
         .map_err(|_| err(StatusCode::BAD_REQUEST, "invalid JSON body"))
 }
 

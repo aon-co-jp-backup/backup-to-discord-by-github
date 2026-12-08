@@ -268,7 +268,7 @@ async fn old_rest_routes_are_gone_and_json_is_strict() {
     for path in ["/api/jobs", "/api/targets", "/api/backups", "/api/openapi.json"] {
         assert_eq!(e.get(path).send().await.unwrap().status(), 404, "{path}");
     }
-    // 重複キーは400(RS-JSONの上限つき読み込み)。エラーはConnect形式。
+    // 重複キーは400(RJSONの上限つき読み込み)。エラーはConnect形式。
     let r = e
         .post("/bdg.admin.Admin/StartPrune")
         .header("content-type", "application/json")
